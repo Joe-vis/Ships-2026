@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bihmedxqtvo4w"]
+
+[ext_resource type="PackedScene" uid="uid://cru6k6a3aarcl" path="res://Art/Models/GLB format/chest.glb" id="1_pod5f"]
+[ext_resource type="Script" uid="uid://c0krh5ia8eyap" path="res://Code/TreasureChest.cs" id="2_udxcs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pj2bl"]
+size = Vector3(1.4138184, 1, 1.2753906)
+
+[node name="chest2" unique_id=1482447713 node_paths=PackedStringArray("_collisionShape", "_animationPlayer") instance=ExtResource("1_pod5f")]
+script = ExtResource("2_udxcs")
+_collisionShape = NodePath("CollisionShape3D")
+_animationPlayer = NodePath("AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=952724897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5907091, 0)
+shape = SubResource("BoxShape3D_pj2bl")

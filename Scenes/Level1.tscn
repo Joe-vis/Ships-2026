@@ -16,9 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://t28oc6yqfvp2" path="res://Scenes/Ships/EnemyShip.tscn" id="14_06um6"]
 [ext_resource type="Resource" uid="uid://dp7egbqp41vi2" path="res://Data/PlayerShipData.tres" id="15_ug0sv"]
 [ext_resource type="Script" uid="uid://b8l5xleup3u30" path="res://Scenes/Ships/PatrolPath/PatrolPath.cs" id="16_0wsr5"]
-[ext_resource type="Resource" uid="uid://ct50ivg3y3mii" path="res://Data/SimplifyPath.tres" id="16_q1ws5"]
 [ext_resource type="Script" uid="uid://cjy0k85or2ks0" path="res://Scenes/Ships/PatrolPath/Waypoint.cs" id="17_jgorv"]
 [ext_resource type="Script" uid="uid://bxf323gmb80ay" path="res://Code/Pathfinding/PathDebugDrawer.cs" id="18_jgorv"]
+[ext_resource type="PackedScene" uid="uid://bihmedxqtvo4w" path="res://Scenes/LevelObjects/TreasureChest.tscn" id="18_q1ws5"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_06um6"]
 frequency = 0.008
@@ -495,7 +495,6 @@ _shipData = ExtResource("15_ug0sv")
 [node name="SmallPirateShip" parent="." unique_id=1141487921 node_paths=PackedStringArray("_patrolPath") instance=ExtResource("14_06um6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.580341, 0.7946291, -11.882111)
 _patrolPath = NodePath("../PatrolPath")
-_pathPostProcessors = Array[Resource]([ExtResource("16_q1ws5")])
 
 [node name="PatrolPath" type="Node3D" parent="." unique_id=1335201294]
 script = ExtResource("16_0wsr5")
@@ -512,8 +511,24 @@ script = ExtResource("17_jgorv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2801685, 0, -38.381485)
 script = ExtResource("17_jgorv")
 
+[node name="chest2" parent="PatrolPath" unique_id=1482447713 instance=ExtResource("18_q1ws5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.953064, 0, 41.82784)
+_loot = 4294967295
+
 [node name="PathVisualizer" type="Node3D" parent="." unique_id=1353302362]
 script = ExtResource("18_jgorv")
+
+[node name="chest2" parent="." unique_id=198487647 instance=ExtResource("18_q1ws5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.377396, 0, -30.058765)
+_loot = 96
+
+[node name="chest3" parent="." unique_id=1790196778 instance=ExtResource("18_q1ws5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.312046, 0, -37.412476)
+_loot = 24
+
+[node name="chest4" parent="." unique_id=251324229 instance=ExtResource("18_q1ws5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.157356, 0, 32.942375)
+_loot = 3
 
 [editable path="Islands/patch-grass5"]
 [editable path="Islands/patch-grass5/Obstacle"]
