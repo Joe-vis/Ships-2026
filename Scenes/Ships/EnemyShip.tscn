@@ -32,11 +32,13 @@ script = ExtResource("2_elvtu")
 _pathPostProcessors = Array[Resource]([ExtResource("3_5obky")])
 _shipData = SubResource("Resource_0wsr5")
 
-[node name="ship-pirate-small" parent="." index="0" unique_id=358269408]
+[node name="ship-pirate-small" parent="." index="0" unique_id=1015868685]
 script = ExtResource("2_sypwe")
+_floatFrequency = null
 _floatAmplitude = 0.25
 _rollFrequency = 0.5
 _rollAmplitude = 3.0
+_pitchAmplitude = null
 
 [node name="cannon2" parent="ship-pirate-small" index="3" unique_id=893520834 instance=ExtResource("5_e6xtg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5724776, 2, -0.53935945)

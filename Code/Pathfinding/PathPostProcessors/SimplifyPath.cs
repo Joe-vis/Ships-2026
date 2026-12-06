@@ -18,7 +18,7 @@ public partial class SimplifyPath : PathPostProcessorResource
         Vector3 current = path[length - 2];
 
         Vector3 direction = (current - start).Normalized();
-        for (int i = length - 3; i <= 0; i--)
+        for (int i = length - 3; i >= 0; i--)
         {
             current = path[i];
             Vector3 currentDirection = (current - start).Normalized();

@@ -114,7 +114,7 @@ transform = Transform3D(3.61, 0, 0, 0, 3.61, 0, 0, 0, 3.61, 7.156212, -0.0052999
 [node name="NavigationObject" parent="Islands/patch-grass5/Obstacle" parent_id_path=PackedInt32Array(868947537, 1484415074) index="0" unique_id=1366405276]
 MovementCost = 3
 
-[node name="patch-grass" parent="Islands/patch-grass5" index="1" unique_id=77383776]
+[node name="patch-grass" parent="Islands/patch-grass5" index="1" unique_id=946769489]
 surface_material_override/0 = SubResource("StandardMaterial3D_rpty4")
 
 [node name="patch-grass3" parent="Islands" unique_id=1453875562 instance=ExtResource("4_kylad")]
@@ -504,19 +504,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.02456, 0, 8.871143)
 script = ExtResource("17_jgorv")
 
 [node name="Waypoint2" type="Node3D" parent="PatrolPath" unique_id=1030139001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.117073, 0, -28.386724)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.117073, 0, -38.118378)
 script = ExtResource("17_jgorv")
 
 [node name="Waypoint3" type="Node3D" parent="PatrolPath" unique_id=1052257359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2801685, 0, -38.381485)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.787766, 0, -38.381485)
 script = ExtResource("17_jgorv")
-
-[node name="chest2" parent="PatrolPath" unique_id=1482447713 instance=ExtResource("18_q1ws5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.953064, 0, 41.82784)
-_loot = 4294967295
 
 [node name="PathVisualizer" type="Node3D" parent="." unique_id=1353302362]
 script = ExtResource("18_jgorv")
+
+[node name="chest5" parent="." unique_id=1482447713 instance=ExtResource("18_q1ws5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.953064, 0, 41.82784)
+_loot = 4294967295
 
 [node name="chest2" parent="." unique_id=198487647 instance=ExtResource("18_q1ws5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.377396, 0, -30.058765)

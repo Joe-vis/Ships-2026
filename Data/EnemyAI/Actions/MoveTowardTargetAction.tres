@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="MoveTowardTargetAction" format=3 uid="uid://4nxdtvqpaaa1"]
+[gd_resource type="Resource" format=3 uid="uid://4nxdtvqpaaa1"]
 
 [ext_resource type="Script" uid="uid://bokmp25r4tbbf" path="res://Code/Ship/EnemyAI/Actions/MoveTowardTargetAction.cs" id="1_jkbh1"]
 
@@ -10,6 +10,5 @@ point_count = 2
 script = ExtResource("1_jkbh1")
 _angleSpeedCurve = SubResource("Curve_3cw8l")
 _maxAngle = 1.5707963267948966
-_breakingDistance = 0.06653975
 ProcessMode = 2
 metadata/_custom_type_script = "uid://bokmp25r4tbbf"

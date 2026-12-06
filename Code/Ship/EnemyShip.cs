@@ -99,7 +99,6 @@ namespace GA.Ships
 					}
 				}
 			}
-
 			foreach(Vector3 cellPosition in pathfindingPath)
 			{
 				_pathfindingPath.Add(cellPosition);

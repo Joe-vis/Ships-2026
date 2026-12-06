@@ -10,7 +10,7 @@ namespace GA.Ships
 		[Export(PropertyHint.Range, "0, 90, 1, radians_as_degrees")]
 		private float _maxAngle;
 		[Export] private float _breakingDistance = 5.0f;
-		private RigidBody3D a;
+
 		private float MinDistanceToTarget
 		{
 			get => _minDistanceToTarget * _minDistanceToTarget;
@@ -38,7 +38,7 @@ namespace GA.Ships
 			toTargetPoint.Y = 0;
 			float sqrDistanceToTarget = toTargetPoint.LengthSquared();
 
-			if(MinDistanceToTarget > sqrDistanceToTarget)
+			if(sqrDistanceToTarget > MinDistanceToTarget)
 			{
 				angleToTargetPoint = forward.AngleTo(toTargetPoint);
 			}
@@ -47,7 +47,7 @@ namespace GA.Ships
 			Vector3 targetVelocity = forward * (ship.ShipData.MovementSpeed * speedScale);
 			float blendSpeed = targetVelocity.Length() < 0.01f ? ship.ShipData.Acceleration : ship.ShipData.Deceleration;
 
-			xzVelocity = xzVelocity.Lerp(targetVelocity, blendSpeed);
+			xzVelocity = xzVelocity.Lerp(targetVelocity, blendSpeed * deltaTime);
 
 			currentVelocity.X = xzVelocity.X;
 			currentVelocity.Z = xzVelocity.Z;
