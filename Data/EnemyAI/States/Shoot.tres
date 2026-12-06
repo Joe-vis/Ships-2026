@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AIState" format=3 uid="uid://cyhu6ewis5k80"]
+
+[ext_resource type="Resource" uid="uid://6jlm725nw5sh" path="res://Data/EnemyAI/States/IDs/ShootID.tres" id="1_3qdsj"]
+[ext_resource type="Script" uid="uid://c8wl0t4x2j4cd" path="res://Code/Ship/EnemyAI/AIState.cs" id="1_u31k0"]
+[ext_resource type="Resource" uid="uid://ruac6ekx84sl" path="res://Data/EnemyAI/Actions/AimAtTargetAction.tres" id="2_eanrx"]
+[ext_resource type="Resource" uid="uid://ddlg7dkq4ljtk" path="res://Data/EnemyAI/Actions/ShootAction.tres" id="3_cx5tv"]
+[ext_resource type="Resource" uid="uid://s5jroa6fvd87" path="res://Data/EnemyAI/Transitions/ShootToChase.tres" id="4_6ax0v"]
+
+[resource]
+script = ExtResource("1_u31k0")
+ID = ExtResource("1_3qdsj")
+EnterActions = [ExtResource("2_eanrx")]
+RunActions = [ExtResource("2_eanrx"), ExtResource("3_cx5tv")]
+Transitions = [ExtResource("4_6ax0v")]
+metadata/_custom_type_script = "uid://c8wl0t4x2j4cd"

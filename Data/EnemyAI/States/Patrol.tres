@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://8hf60kwk604f"]
+[gd_resource type="Resource" script_class="AIState" format=3 uid="uid://8hf60kwk604f"]
 
 [ext_resource type="Resource" uid="uid://6bqb0lr4wxxd" path="res://Data/EnemyAI/Actions/FindClosestWaypointAction.tres" id="1_2n16c"]
 [ext_resource type="Resource" uid="uid://vsdy5obma0i6" path="res://Data/EnemyAI/States/IDs/PatrolID.tres" id="1_5d0wq"]
