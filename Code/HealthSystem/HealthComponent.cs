@@ -4,6 +4,7 @@ using System;
 
 namespace GA.Ships
 {
+	[GlobalClass]
 	public partial class HealthComponent : Node, IDamageable
 	{
 		[Signal] public delegate void OnDamageTakenEventHandler(float damageTaken);
