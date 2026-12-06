@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://by7uxqy4pylsu"]
+
+[ext_resource type="PackedScene" uid="uid://bifwq7n3qax08" path="res://Art/Models/GLB format/cannon-ball.glb" id="1_tl8jj"]
+[ext_resource type="Script" uid="uid://c6u5og56mnl2v" path="res://Code/Ship/Shooting/CannonBall.cs" id="2_r4cbe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q8uxy"]
+radius = 0.33884695
+
+[node name="cannon-ball2" unique_id=657449941 instance=ExtResource("1_tl8jj")]
+script = ExtResource("2_r4cbe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=231150076]
+shape = SubResource("SphereShape3D_q8uxy")

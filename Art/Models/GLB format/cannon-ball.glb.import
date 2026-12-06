@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/cannon-ball.glb-1e40601d587561e5c375e49e2b939
 
 [params]
 
-nodes/root_type=""
+nodes/root_type="Area3D"
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false

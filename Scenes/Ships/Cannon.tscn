@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://be5eoxdcqllre"]
+
+[ext_resource type="PackedScene" uid="uid://28bsh6lqsv5x" path="res://Art/Models/GLB format/cannon.glb" id="1_xuqsg"]
+[ext_resource type="Script" uid="uid://cch04ygr1o6mo" path="res://Code/Ship/Shooting/Cannon.cs" id="2_e5v86"]
+
+[node name="cannon" unique_id=54102382 node_paths=PackedStringArray("_firePoint") instance=ExtResource("1_xuqsg")]
+script = ExtResource("2_e5v86")
+_collisionMask = null
+_firePoint = NodePath("Marker3D")
+
+[node name="Marker3D" type="Marker3D" parent="." index="1" unique_id=1044967066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6453047, 0.8927642)
