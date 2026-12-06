@@ -14,7 +14,7 @@ namespace GA.Ships
 		#region Pathfinding
 		private float _pathfindingTimer = 0;
 		private List<Vector3> _pathfindingPath = new List<Vector3>();
-		[Export] private PathPostProcessorResource[] _pathPostProcessors = null;
+		[Export] private PathPostProcessorResource[] _pathPostProcessors = [];
 		#endregion
 
 		private ITarget _target;
