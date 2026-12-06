@@ -1,4 +1,4 @@
-[gd_resource type="Resource" format=3 uid="uid://4nxdtvqpaaa1"]
+[gd_resource type="Resource" script_class="MoveTowardTargetAction" format=3 uid="uid://4nxdtvqpaaa1"]
 
 [ext_resource type="Script" uid="uid://bokmp25r4tbbf" path="res://Code/Ship/EnemyAI/Actions/MoveTowardTargetAction.cs" id="1_jkbh1"]
 
