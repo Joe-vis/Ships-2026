@@ -1,5 +1,6 @@
 using Godot;
 using GA.Common;
+using System;
 
 namespace GA.Ships
 {
@@ -7,13 +8,31 @@ namespace GA.Ships
 	{
 		public Vector3 TargetPosition => GlobalPosition;
 		public Inventory Inventory{ get; private set; }
+
 		public override void _Ready()
 		{
 			base._Ready();
 			Level.Current.RegisterPlayer(this);
 			Inventory = this.GetNode<Inventory>();
 		}
-		
+
+		public override void _Input(InputEvent @event)
+		{
+			if(@event.IsActionPressed("Shoot"))
+			{
+				ShootCannons();
+			}
+		}
+
+		private void ShootCannons()
+		{
+			foreach(var cannon in Cannons)
+			{
+				cannon.Fire();
+			}
+		}
+
+
 		public override void _PhysicsProcess(double delta)
 		{
 			float deltaTime = (float)delta;
@@ -48,7 +67,7 @@ namespace GA.Ships
 
 		protected override void OnDeath()
 		{
-			
+			GD.Print("Player died");
 		}
 	}
 }

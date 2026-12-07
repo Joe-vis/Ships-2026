@@ -29,10 +29,11 @@ shader = ExtResource("7_v0yey")
 shader_parameter/progress = 0.999999977648
 shader_parameter/color_range = SubResource("GradientTexture1D_ji362")
 
-[node name="Smallship" unique_id=983467251 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("1_i6icr")]
+[node name="Smallship" unique_id=983467251 node_paths=PackedStringArray("_healthComponent", "Cannons") instance=ExtResource("1_i6icr")]
 collision_layer = 4
 script = ExtResource("2_mc6rq")
 _healthComponent = NodePath("HealthComponent")
+Cannons = [NodePath("ship-small/cannon"), NodePath("ship-small/cannon2")]
 
 [node name="ship-small" parent="." index="0" unique_id=1435450449]
 script = ExtResource("2_khmyu")
@@ -42,6 +43,14 @@ _rollFrequency = 1.5
 _pitchFrequency = 0.5
 _rollAmplitude = 0.05
 
+[node name="cannon" parent="ship-small" index="3" unique_id=54102382 instance=ExtResource("5_17ako")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5993837, 2.011203, -0.5009055)
+_collisionMask = 2
+
+[node name="cannon2" parent="ship-small" index="4" unique_id=43839713 instance=ExtResource("5_17ako")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5546433, 2.011203, -0.5009055)
+_collisionMask = 2
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1545470914]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.1850853, -0.04050207)
 shape = SubResource("CapsuleShape3D_v5ojx")
@@ -50,19 +59,11 @@ debug_color = Color(0.68235296, 0.37254903, 0.8627451, 0.6666667)
 [node name="Inventory" type="Node" parent="." index="2" unique_id=1513890341]
 script = ExtResource("5_nh35r")
 
-[node name="cannon" parent="." index="3" unique_id=54102382 instance=ExtResource("5_17ako")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5993837, 2.011203, -0.5009055)
-_collisionMask = 2
-
-[node name="cannon2" parent="." index="4" unique_id=43839713 instance=ExtResource("5_17ako")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5546433, 2.011203, -0.5009055)
-_collisionMask = 2
-
-[node name="HealthComponent" type="Node" parent="." index="5" unique_id=891752954]
+[node name="HealthComponent" type="Node" parent="." index="3" unique_id=891752954]
 script = ExtResource("6_17ako")
 metadata/_custom_type_script = "uid://di4gmc40ftkoq"
 
-[node name="HealthBar" type="MeshInstance3D" parent="." index="6" unique_id=1500931869 node_paths=PackedStringArray("_healthComponent")]
+[node name="HealthBar" type="MeshInstance3D" parent="." index="4" unique_id=1500931869 node_paths=PackedStringArray("_healthComponent")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
 mesh = SubResource("QuadMesh_q8uxy")
 surface_material_override/0 = SubResource("ShaderMaterial_fknq4")
