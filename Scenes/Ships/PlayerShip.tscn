@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c1c0mhln5j3fk" path="res://Code/Ship/PlayerShip.cs" id="2_mc6rq"]
 [ext_resource type="PackedScene" uid="uid://be5eoxdcqllre" path="res://Scenes/Ships/Cannon.tscn" id="5_17ako"]
 [ext_resource type="Script" uid="uid://b6281h0kpr8pb" path="res://Code/Ship/Inventory.cs" id="5_nh35r"]
+[ext_resource type="Script" uid="uid://di4gmc40ftkoq" path="res://Code/HealthSystem/HealthComponent.cs" id="6_17ako"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v5ojx"]
 radius = 2.4472656
@@ -37,3 +38,7 @@ _collisionMask = 2
 [node name="cannon2" parent="." index="4" unique_id=43839713 instance=ExtResource("5_17ako")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5546433, 2.011203, -0.5009055)
 _collisionMask = 2
+
+[node name="HealthComponent" type="Node" parent="." index="5" unique_id=891752954]
+script = ExtResource("6_17ako")
+metadata/_custom_type_script = "uid://di4gmc40ftkoq"

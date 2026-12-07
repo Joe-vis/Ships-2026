@@ -13,19 +13,12 @@ namespace GA.Ships
 			Level.Current.RegisterPlayer(this);
 			Inventory = this.GetNode<Inventory>();
 		}
+		
 		public override void _PhysicsProcess(double delta)
 		{
 			float deltaTime = (float)delta;
 			Vector3 velocity = Velocity;
 
-			// Add the gravity.
-			// if (!IsOnFloor())
-			// {
-			// 	velocity += GetGravity() * deltaTime;
-			// }
-
-			// Get the input direction and handle the movement/deceleration.
-			// As good practice, you should replace UI actions with custom gameplay actions.
 			float movementInput = Input.GetAxis("MoveBack", "MoveForward");
 			float rotationInput = Input.GetAxis("TurnRight", "TurnLeft");
 
@@ -51,6 +44,11 @@ namespace GA.Ships
 		{
 			Inventory.AddLoot(loot);
 			GD.Print(Inventory.ToString());
+		}
+
+		protected override void OnDeath()
+		{
+			
 		}
 	}
 }

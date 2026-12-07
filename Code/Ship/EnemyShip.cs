@@ -70,6 +70,7 @@ namespace GA.Ships
 			{
 				GD.PushError("Brain for the enemy ship can't be found!");
 			}
+
 		}
 
 		public void SetPatrolPath(PatrolPath patrolPath)
@@ -135,6 +136,11 @@ namespace GA.Ships
 			CurrentWaypointIndex = 0;
 			_pathfindingTimer = 0;
 			CurrentPathfindingDirection = Vector3.Zero;
+		}
+
+		protected override void OnDeath()
+		{
+			QueueFree();
 		}
 	}
 }
