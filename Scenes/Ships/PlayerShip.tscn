@@ -6,10 +6,28 @@
 [ext_resource type="PackedScene" uid="uid://be5eoxdcqllre" path="res://Scenes/Ships/Cannon.tscn" id="5_17ako"]
 [ext_resource type="Script" uid="uid://b6281h0kpr8pb" path="res://Code/Ship/Inventory.cs" id="5_nh35r"]
 [ext_resource type="Script" uid="uid://di4gmc40ftkoq" path="res://Code/HealthSystem/HealthComponent.cs" id="6_17ako"]
+[ext_resource type="Shader" uid="uid://dk7nykttwfga0" path="res://Shaders/HealthBar.gdshader" id="7_v0yey"]
+[ext_resource type="Script" uid="uid://c7w5qg1xihjb4" path="res://Scenes/Ships/HealthBar.cs" id="8_ji362"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v5ojx"]
 radius = 2.4472656
 height = 8.163574
+
+[sub_resource type="QuadMesh" id="QuadMesh_q8uxy"]
+size = Vector2(3, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_v0yey"]
+offsets = PackedFloat32Array(0, 0.47003156, 1)
+colors = PackedColorArray(0.99999994, 0.1943762, 0.14415282, 1, 1, 1, 0.07450981, 1, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ji362"]
+gradient = SubResource("Gradient_v0yey")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fknq4"]
+render_priority = 0
+shader = ExtResource("7_v0yey")
+shader_parameter/progress = 0.999999977648
+shader_parameter/color_range = SubResource("GradientTexture1D_ji362")
 
 [node name="Smallship" unique_id=983467251 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("1_i6icr")]
 collision_layer = 4
@@ -43,3 +61,10 @@ _collisionMask = 2
 [node name="HealthComponent" type="Node" parent="." index="5" unique_id=891752954]
 script = ExtResource("6_17ako")
 metadata/_custom_type_script = "uid://di4gmc40ftkoq"
+
+[node name="HealthBar" type="MeshInstance3D" parent="." index="6" unique_id=1500931869 node_paths=PackedStringArray("_healthComponent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("QuadMesh_q8uxy")
+surface_material_override/0 = SubResource("ShaderMaterial_fknq4")
+script = ExtResource("8_ji362")
+_healthComponent = NodePath("../HealthComponent")

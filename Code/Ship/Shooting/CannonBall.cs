@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using GA.Common;
 
 namespace GA.Ships
 {
@@ -25,6 +26,7 @@ namespace GA.Ships
 		
 		private void OnBodyEnter(Node3D body)
 		{
+			body.GetNode<IDamageable>()?.TakeDamage(_damage);
 			DisposeProjectile();
 		}
 

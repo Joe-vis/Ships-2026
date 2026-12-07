@@ -17,7 +17,7 @@ namespace GA.Ships
 			CurrentHealth = MaxHealth; 
 		}
 
-		public void TakeDamage(int amount)
+		public void TakeDamage(float amount)
 		{
 			if(CurrentHealth <= 0)
 			{
@@ -32,6 +32,5 @@ namespace GA.Ships
 			}
 			EmitSignal(SignalName.OnDamageTaken, amount);
 		}
-
 	}
 }

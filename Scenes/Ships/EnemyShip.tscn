@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://cyhu6ewis5k80" path="res://Data/EnemyAI/States/Shoot.tres" id="10_d6dxf"]
 [ext_resource type="PackedScene" uid="uid://be5eoxdcqllre" path="res://Scenes/Ships/Cannon.tscn" id="12_d6dxf"]
 [ext_resource type="Script" uid="uid://di4gmc40ftkoq" path="res://Code/HealthSystem/HealthComponent.cs" id="13_cft70"]
+[ext_resource type="Shader" uid="uid://dk7nykttwfga0" path="res://Shaders/HealthBar.gdshader" id="14_7yw2p"]
+[ext_resource type="Script" uid="uid://c7w5qg1xihjb4" path="res://Scenes/Ships/HealthBar.cs" id="15_huokx"]
 
 [sub_resource type="Resource" id="Resource_0wsr5"]
 script = ExtResource("3_kvqdo")
@@ -29,6 +31,22 @@ script = ExtResource("7_e6xtg")
 States = [ExtResource("5_2b00d"), ExtResource("6_kvqdo"), ExtResource("10_d6dxf")]
 metadata/_custom_type_script = "uid://ho260sd1auvl"
 
+[sub_resource type="QuadMesh" id="QuadMesh_psyiv"]
+size = Vector2(3, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_cffrc"]
+offsets = PackedFloat32Array(0, 0.47003156, 1)
+colors = PackedColorArray(0.99999994, 0.1943762, 0.14415282, 1, 1, 1, 0.07450981, 1, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v0yey"]
+gradient = SubResource("Gradient_cffrc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s44cl"]
+render_priority = 0
+shader = ExtResource("14_7yw2p")
+shader_parameter/progress = 0.999999977648
+shader_parameter/color_range = SubResource("GradientTexture1D_v0yey")
+
 [node name="SmallPirateShip" unique_id=1141487921 node_paths=PackedStringArray("_healthComponent", "Cannons") instance=ExtResource("1_34l84")]
 collision_layer = 2
 collision_mask = 7
@@ -40,11 +58,9 @@ Cannons = [NodePath("ship-pirate-small/cannon"), NodePath("ship-pirate-small/can
 
 [node name="ship-pirate-small" parent="." index="0" unique_id=1015868685]
 script = ExtResource("2_sypwe")
-_floatFrequency = null
 _floatAmplitude = 0.25
 _rollFrequency = 0.5
 _rollAmplitude = 3.0
-_pitchAmplitude = null
 
 [node name="cannon" parent="ship-pirate-small" index="0" unique_id=54102382 instance=ExtResource("12_d6dxf")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.537322, 2, -0.503036)
@@ -67,3 +83,10 @@ _initialStateID = ExtResource("8_5obky")
 [node name="HealthComponent" type="Node" parent="." index="3" unique_id=1333924845]
 script = ExtResource("13_cft70")
 metadata/_custom_type_script = "uid://di4gmc40ftkoq"
+
+[node name="HealthBar" type="MeshInstance3D" parent="." index="4" unique_id=739401424 node_paths=PackedStringArray("_healthComponent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh = SubResource("QuadMesh_psyiv")
+surface_material_override/0 = SubResource("ShaderMaterial_s44cl")
+script = ExtResource("15_huokx")
+_healthComponent = NodePath("../HealthComponent")

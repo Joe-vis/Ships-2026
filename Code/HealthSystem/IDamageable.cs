@@ -7,6 +7,6 @@ namespace GA.Ships
 		/// Called when dealing damage
 		/// </summary>
 		/// <param name="amount">amount of damage delt</param>
-		void TakeDamage(int amount);
+		void TakeDamage(float amount);
 	}
 }

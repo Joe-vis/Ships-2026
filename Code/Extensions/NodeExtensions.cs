@@ -5,7 +5,7 @@ namespace GA.Common
 {
 	public static class NodeExtensions
 	{
-		public static T GetNode<T>(this Node node, bool recursive = true) where T : Node
+		public static T GetNode<T>(this Node node, bool recursive = true) where T : class
 		{
 			int childCount = node.GetChildCount();
 
