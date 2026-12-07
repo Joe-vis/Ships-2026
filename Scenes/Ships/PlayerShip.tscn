@@ -11,9 +11,10 @@
 radius = 2.4472656
 height = 8.163574
 
-[node name="Smallship" unique_id=983467251 instance=ExtResource("1_i6icr")]
+[node name="Smallship" unique_id=983467251 node_paths=PackedStringArray("_healthComponent") instance=ExtResource("1_i6icr")]
 collision_layer = 4
 script = ExtResource("2_mc6rq")
+_healthComponent = NodePath("HealthComponent")
 
 [node name="ship-small" parent="." index="0" unique_id=1435450449]
 script = ExtResource("2_khmyu")
